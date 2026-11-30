@@ -98,7 +98,7 @@ input[type=text]:focus { border-color: var(--accent); background: #fff; }
           <div class="small">
             <label class="link">החלפת לוגו<input type="file" id="logoFile" accept="image/*" hidden></label>
             <button class="link" id="renameBtn" type="button">שינוי שם</button>
-            <button class="link" id="copyHome" type="button">העתקת קישור לדף הזה</button>
+            <button class="link" id="copyHome" type="button">העתקת קישור הניהול</button>
           </div>
         </div>
       </header>
@@ -340,7 +340,8 @@ $('renameForm').addEventListener('submit', async e => {
   $('siteName').textContent = n; document.title = n; $('renameForm').hidden = true;
   try { await post({ action: 'siteName', name: n }); $('status').textContent = 'השם נשמר.'; } catch (x) {}
 });
-$('copyHome').addEventListener('click', () => copyText(location.href, $('copyHome'), 'העתקת קישור לדף הזה'));
+// מעתיק את הקישור עם המפתח, כדי לפתוח את דף הניהול במכשיר נוסף
+$('copyHome').addEventListener('click', () => copyText(location.origin + location.pathname + '?k=' + encodeURIComponent(OWNER), $('copyHome'), 'העתקת קישור הניהול'));
 </script>
 </body>
 </html>
